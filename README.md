@@ -54,51 +54,12 @@ Update the variables inside `.env`:
 * `SEARXNG_SECRET`: Generate a secure random string (you can run `openssl rand -hex 32`).
 
 ### 3. Create the SearXNG Configuration
-Because configuration files contain live preferences, they are not tracked in this repository. You must create the settings file manually:
+Because configuration files contain live preferences, the active file is not tracked in this repository. Create the directory and copy the template configuration file over:
 ```bash
 mkdir -p searxng
-nano searxng/settings.yml
+cp settings.yml.example searxng/settings.yml
 ```
-Paste the following into `settings.yml`:
-```yaml
-use_default_settings: true
-
-general:
-  instance_name: "Private Search"
-
-search:
-  autocomplete: "google"
-  formats:
-    - html
-    - json
-
-engines:
-  - name: google
-    engine: google
-    shortcut: g
-    disabled: false
-    weight: 10
-
-  - name: duckduckgo
-    engine: duckduckgo
-    disabled: false
-    weight: 5
-
-  - name: brave
-    engine: brave
-    disabled: false
-    weight: 5
-
-  - name: qwant
-    engine: qwant
-    disabled: true
-  - name: wikipedia
-    engine: wikipedia
-    disabled: true
-  - name: wikidata
-    engine: wikidata
-    disabled: true
-```
+*(Optional) You can then edit `searxng/settings.yml` to adjust engine weights or disable specific search sources.*
 
 ### 4. Launch the Stack
 ```bash
