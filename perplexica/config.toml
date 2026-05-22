@@ -1,0 +1,14 @@
+[GENERAL]
+PORT = 3001
+SIMILARITY_MEASURE = "cosine"
+KEEP_ALIVE = "5m"
+
+[API_ENDPOINTS]
+SEARXNG = "http://searxng:8080"
+OLLAMA = ""
+
+[API_KEYS]
+OPENAI = ""
+ANTHROPIC = ""
+GEMINI = ""
+GROQ = ""

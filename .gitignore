@@ -1,0 +1,6 @@
+# Ignore local environment variables
+.env
+
+# Ignore live container data
+searxng/
+vane-data/
